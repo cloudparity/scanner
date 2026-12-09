@@ -48,7 +48,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
 # or, with nothing but docker: docker pull alpine:3.21 && docker image inspect --format
 # '{{index .RepoDigests 0}}' alpine:3.21. Not `docker manifest inspect | sha256sum`: that
 # re-indents the JSON and hashes something the registry never served.
-FROM alpine:3.21@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 # Non-root: the scanner only ever reads a cloud and writes one file.
 RUN adduser -D -u 10001 scanner
 COPY --from=build /out/scanner /usr/local/bin/scanner
